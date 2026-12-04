@@ -22,6 +22,8 @@ Instructions go to the VS Code user prompts directory, `~/.copilot/instructions`
 
 Existing unrelated files and settings are preserved. Changed files receive content-addressed backups and atomic replacements; identical files are skipped. Linked destinations and parent directories are rejected. Hook registrations owned by this installer are updated when Python changes; unrelated hooks remain intact. Use `--vscode-prompts PATH` for a non-default VS Code profile, or `--home PATH` with an explicit prompts path for an isolated offline install. Reload agents afterward. The legacy `install-claude.py [project]` entry point delegates to this installer for Claude-only setup and supports `--dry-run`; it no longer deletes existing rules.
 
+Claude chat (claude.ai and the desktop app) and Copilot on github.com have no local rule files. Paste `bundles/chat-instructions.md`, a condensed version of the always-on rules, into Claude's personal preferences or a Project's instructions, and into GitHub's personal Copilot instructions. Edit it by hand when the always-on rules change.
+
 Use `--rules-only` to update instructions and Claude hooks without touching installed skills, including existing skill-directory links. It cannot be combined with `--external-skills`.
 
 Framework rules require confirmed dependencies, imports, or configuration. Tool-specific lint and format instructions are loaded for the selected tools, not every manifest edit. Instruction frontmatter uses the repository's constrained format: one JSON-quoted `description` and one JSON string or string array `applyTo`, each on a single line. General YAML syntax is not accepted.
